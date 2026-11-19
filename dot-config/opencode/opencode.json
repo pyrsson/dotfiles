@@ -1,15 +1,16 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "formatter": true,
-  "experimental": {
-    "policies": [
-      { "action": "provider.use", "resource": "*", "effect": "deny" },
-      { "action": "provider.use", "resource": "openai", "effect": "allow" },
-      { "action": "provider.use", "resource": "anthropic", "effect": "allow" }
-    ]
-  },
+  "policies": [
+    { "action": "provider.use", "resource": "*", "effect": "deny" },
+    { "action": "provider.use", "resource": "openai", "effect": "allow" },
+    {
+      "action": "provider.use",
+      "resource": "claude-agent",
+      "effect": "allow"
+    }
+  ],
   "lsp": true,
-  "plugins": ["opencode-claude-auth@3.0.0"],
   "mcp": {
     "servers": {
       "basic-memory": {

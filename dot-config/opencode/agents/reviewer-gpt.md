@@ -1,7 +1,7 @@
 ---
 description: Second-opinion code reviewer on a different model family. Use alongside reviewer for cross-checked reviews.
 mode: subagent
-model: openai/gpt-6.1-sol#high
+model: openai/gpt-6.2-sol#high
 permissions:
   - action: edit
     resource: "*"
