@@ -129,7 +129,10 @@ bind("SUPER + C", dsp.window.center())
 
 -- Floating
 bind("SUPER + G", dsp.window.float({ action = "toggle" }))
-bind("SUPER + SHIFT + D", dsp.focus({ window = "floating" }))
+bind("SUPER + SHIFT + G", function()
+  local w = hl.get_active_window()
+  hl.dispatch(dsp.window.cycle_next({ floating = not (w and w.floating) }))
+end, { description = "Toggle focus between floating and tiled" })
 
 -- Mouse
 bind("SUPER + mouse:272", dsp.window.drag(), { mouse = true })

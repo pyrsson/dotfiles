@@ -17,7 +17,7 @@ local dialogs = {
   "^(Library)(.*)$",
   "^(File Upload)(.*)$",
 }
-local games = [[^(steam_app.*|.*\.exe|Minecraft.*)$]]
+local games = [[^(steam_app.*|.*\.exe|Minecraft.*|valheim.x86_64)$]]
 local chat =
   [[^([Ss]potify|vesktop|discord|com\.slack\.Slack|[Ss]lack|com\.github\.IsmaelMartinez\.teams_for_linux|teams-for-linux)$]]
 
@@ -119,7 +119,7 @@ rule({ class = "bitwarden" }, { float = true })
 rule({ class = "^steam$", title = "^Friends List$" }, { float = true })
 rule({ class = [[^com\.github\.finefindus\.eyedropper$]] }, { float = true })
 rule({ class = [[^io\.github\.lgse\.Strata$]] }, { float = true })
-rule({ class = [[^io\.github\.pyrsson\.QuadcastGtk$]] }, { float = true })
+rule({ class = [[^io\.github\.pyrsson\.QuadcastGtk.*]] }, { float = true })
 
 rule({ class = "^(zen)$", workspace = "w[tv2-10]" }, { float = true })
 
