@@ -41,6 +41,8 @@ niri_gaming_output = ""
 # Rendered templates.
 "~/.npmrc" = { source = "dot-npmrc.tera", mode = "template", permissions = "0600" }
 "~/.Xresources" = { source = "dot-Xresources.tera", mode = "template" }
+"~/.config/diffnav/config.yml" = { source = "dot-config/diffnav/config.yml.tera", mode = "template" }
+"~/.config/git/delta" = { source = "dot-config/git/delta.tera", mode = "template" }
 "~/.config/environment.d/common.conf" = { source = "dot-config/environment.d/common.conf.tera", mode = "template" }
 "~/.config/hypr/hyprlock.conf" = { source = "dot-config/hypr/hyprlock.conf.tera", mode = "template" }
 "~/.config/niri/config.kdl" = { source = "dot-config/niri/config.kdl.tera", mode = "template" }
@@ -61,6 +63,12 @@ niri_gaming_output = ""
 "~/.config/bat/themes/tokyonight_storm.tmTheme" = { source = "/usr/share/tokyonight-extra/sublime/tokyonight_storm.tmTheme", mode = "symlink" }
 "~/.config/ghostty/themes/tokyonight_day" = { source = "/usr/share/tokyonight-extra/ghostty/tokyonight_day", mode = "symlink" }
 "~/.config/ghostty/themes/tokyonight_night" = { source = "/usr/share/tokyonight-extra/ghostty/tokyonight_night", mode = "symlink" }
+
+# Theme files shipped by nightfox.nvim (installed by lazy.nvim), used by delta.
+"~/.config/bat/themes/nightfox.tmTheme" = { source = "~/.local/share/nvim/lazy/nightfox.nvim/extra/nightfox/nightfox.tmTheme", mode = "symlink" }
+"~/.config/bat/themes/dayfox.tmTheme" = { source = "~/.local/share/nvim/lazy/nightfox.nvim/extra/dayfox/dayfox.tmTheme", mode = "symlink" }
+
+# Only manage the defined fields from dotfiles
 "~/.config/opencode/cli.json/shared" = { source = "dot-config/opencode/cli.json", merge = true }
 
 # Autostart. A missing source fails the whole apply, so every entry here

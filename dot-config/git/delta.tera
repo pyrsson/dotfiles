@@ -1,0 +1,41 @@
+{% if vars.theme == "dark" -%}
+[delta]
+	dark = true
+	syntax-theme = nightfox
+	line-numbers = true
+	minus-style = syntax "#2f2837"
+	minus-emph-style = syntax "#492e3f"
+	plus-style = syntax "#26343c"
+	plus-emph-style = syntax "#35494b"
+	line-numbers-minus-style = "#c94f6d"
+	line-numbers-plus-style = "#81b29a"
+	line-numbers-zero-style = "#71839b"
+	line-numbers-left-style = "#29394f"
+	line-numbers-right-style = "#29394f"
+	file-style = bold "#dbc074"
+	file-decoration-style = "#719cd6" ul
+	hunk-header-style = file line-number syntax
+	hunk-header-file-style = "#719cd6"
+	hunk-header-line-number-style = "#71839b"
+	hunk-header-decoration-style = "#29394f" box
+{%- else -%}
+[delta]
+	light = true
+	syntax-theme = dayfox
+	line-numbers = true
+	minus-style = syntax "#e6c8c8"
+	minus-emph-style = syntax "#d2969a"
+	plus-style = syntax "#d0d6cd"
+	plus-emph-style = syntax "#a3b5a5"
+	line-numbers-minus-style = "#a5222f"
+	line-numbers-plus-style = "#396847"
+	line-numbers-zero-style = "#824d5b"
+	line-numbers-left-style = "#d3c7bb"
+	line-numbers-right-style = "#d3c7bb"
+	file-style = bold "#ac5402"
+	file-decoration-style = "#2848a9" ul
+	hunk-header-style = file line-number syntax
+	hunk-header-file-style = "#2848a9"
+	hunk-header-line-number-style = "#824d5b"
+	hunk-header-decoration-style = "#d3c7bb" box
+{%- endif %}

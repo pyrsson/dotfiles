@@ -9,7 +9,7 @@
   gpgsign = true
 
 [core]
-	pager = diff-so-fancy | less --tabs=4 -RFX
+	pager = delta
 
 [include]
 	path = ~/.config/git/user
@@ -31,7 +31,8 @@
 	required = true
 
 [interactive]
-	diffFilter = diff-so-fancy --patch
+	; diffFilter = diff-so-fancy --patch
+	diffFilter = diffnav
 
 [color]
 	ui = true
@@ -59,3 +60,6 @@
 
 [diff]
   tool = nvim_difftool
+
+[include]
+	path = ~/.config/git/delta

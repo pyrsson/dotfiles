@@ -1,0 +1,3 @@
+ui:
+  theme: {% if vars.theme == "dark" %}nord{% else %}catppuccin_latte{% endif %}
+  useUserDeltaTheme: true
