@@ -6,6 +6,8 @@
   "keybinds": {
     "session.new": "<leader>ctrl+n",
     "session.list": "<leader>ctrl+l,ctrl+q",
+    "session.tab.next": "alt+shift+j",
+    "session.tab.previous": "alt+shift+k",
     "model.list": "<leader>ctrl+m,ctrl+l",
     "dialog.select.prev": "up,ctrl+p,ctrl+k",
     "dialog.select.next": "down,ctrl+n,ctrl+j",
