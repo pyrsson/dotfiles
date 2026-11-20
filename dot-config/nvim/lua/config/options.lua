@@ -27,9 +27,31 @@ vim.g.lazyvim_picker = "snacks"
 vim.g.ai_cmp = false
 vim.g.snacks_animate = false
 
+-- Detect filetypes in the dotfiles repo as if files lived in their stowed location
+-- (dot-config/ -> ~/.config/), and give *.tera templates a compound `tera.<inner>` filetype.
+local function stowed_path(path)
+  local config = vim.env.XDG_CONFIG_HOME or (vim.env.HOME .. "/.config")
+  return (path:gsub("^.*/dot%-config/", config .. "/"))
+end
+
 vim.filetype.add({
   extension = {
     dtsi = "dts",
+  },
+  pattern = {
+    [".*/dot%-config/.*"] = {
+      function(path, bufnr)
+        return vim.filetype.match({ filename = stowed_path(path), buf = bufnr })
+      end,
+      { priority = 10 },
+    },
+    [".*%.tera"] = {
+      function(path, bufnr)
+        local inner = vim.filetype.match({ filename = stowed_path(path:sub(1, -6)), buf = bufnr })
+        return inner and ("tera." .. inner) or "tera"
+      end,
+      { priority = 20 },
+    },
   },
 })
 
