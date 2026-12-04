@@ -1,3 +1,3 @@
 ---
-model: anthropic/claude-haiku-5-5
+model: claude-agent/haiku
 ---

@@ -1,0 +1,87 @@
+// Keys enforced in ~/.config/zed/settings.json by `mise dot apply` (merge entry in mise.toml).
+// Anything else Zed writes there stays local. Defaults the UI may change live in defaults.json.
+{
+  "vim_mode": true,
+  "auto_install_extensions": {
+    "catppuccin-icons": true,
+    "dockerfile": true,
+    "fish": true,
+    "git-firefly": true,
+    "helm": true,
+    "html": true,
+    "lua": true,
+    "make": true,
+    "material-icon-theme": true,
+    "nvim-nightfox": true,
+    "proto": true,
+    "templ": true,
+    "tera": true,
+    "terraform": true,
+    "toml": true,
+    "typst": true,
+    "zig": true
+  },
+  "suggest_extensions": true,
+  "reveal_if_open": true,
+  "use_system_path_prompts": false,
+
+  "buffer_font_family": "Hack Nerd Font Mono",
+  "buffer_font_weight": 400.0,
+  "buffer_line_height": "standard",
+  "terminal": {
+    "font_family": "Hack Nerd Font Mono"
+  },
+  "markdown_preview": {
+    "code_font_family": "Hack Nerd Font Mono"
+  },
+
+  // "project_panel": { "dock": "right" },
+  // "outline_panel": { "dock": "right" },
+  // "git_panel": { "dock": "right" },
+  "git": { "worktree_directory": ".worktrees" },
+  "collaboration_panel": { "dock": "right" },
+
+  "agent": {
+    "dock": "left",
+    "thinking_display": "always_collapsed",
+    "expand_terminal_card": false,
+    "auto_compact": {
+      "threshold": "90%"
+    }
+  },
+
+  // lua-language-server's built-in formatter ignores stylua.toml
+  "languages": {
+    "Lua": {
+      "formatter": {
+        "external": {
+          "command": "stylua",
+          "arguments": ["--stdin-filepath", "{buffer_path}", "-"]
+        }
+      }
+    }
+  },
+
+  "file_types": {
+    "Tera (YAML)": ["*.yml.tera"],
+    "Helm": [
+      "**/templates/**/*.yaml",
+      "**/templates/**/*.yml",
+      "**/templates/**/*.tpl",
+      "**/templates/**/*.gotmpl",
+      "**/helmfile.d/**/*.yaml",
+      "**/helmfile.d/**/*.yml",
+      "**/values*.yaml",
+      "**/values*.yml"
+    ]
+  },
+
+  "telemetry": {
+    "diagnostics": true,
+    "metrics": false,
+    "anthropic_retention": false
+  },
+  "session": {
+    "trust_all_worktrees": true
+  }
+}

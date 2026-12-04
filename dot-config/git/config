@@ -8,8 +8,8 @@
 [commit]
   gpgsign = true
 
-[core]
-	pager = delta
+[pager]
+	diff = diffnav
 
 [include]
 	path = ~/.config/git/user
@@ -31,8 +31,7 @@
 	required = true
 
 [interactive]
-	; diffFilter = diff-so-fancy --patch
-	diffFilter = diffnav
+	diffFilter = delta
 
 [color]
 	ui = true

@@ -12,7 +12,7 @@ set fish_greeting
 
 set -gx EDITOR nvim
 set -gx VISUAL nvim
-set -gx LESS "--mouse --wheel-lines=1 -RX"
+set -gx LESS "--wheel-lines=1 -RF"
 set -g fish_key_bindings fish_hybrid_key_bindings
 
 fish_add_path "$HOME/.local/bin"; or true

@@ -1,0 +1,208 @@
+// Zed keymap, mirroring LazyVim + personal nvim bindings
+[
+  // Global: works from the editor, terminal, project panel, git panel…
+  {
+    "context": "Workspace",
+    "bindings": {
+      // Navigator.nvim: alt-hjkl
+      "alt-h": "workspace::ActivatePaneLeft",
+      "alt-j": "workspace::ActivatePaneDown",
+      "alt-k": "workspace::ActivatePaneUp",
+      "alt-l": "workspace::ActivatePaneRight",
+      // tmux M-w (last pane)
+      "alt-w": "workspace::ActivateLastPane",
+      // mirrors shift-escape
+      "alt-z": "workspace::ToggleZoom",
+      // <c-ö> snacks terminal
+      "ctrl-ö": "terminal_panel::Toggle",
+      // default: workspace::ToggleBottomDock
+      "ctrl-j": null
+    }
+  },
+  // Agent panel binds alt-l to agent::CycleFavoriteModels by default
+  {
+    "context": "AcpThread",
+    "bindings": {
+      "alt-l": "workspace::ActivatePaneRight",
+      // opencode model.list: <leader>ctrl+m, ctrl+l
+      "ctrl-l": "agent::ToggleModelSelector"
+    }
+  },
+  {
+    "context": "AcpThread > Editor",
+    "bindings": {
+      "alt-l": "workspace::ActivatePaneRight",
+      "ctrl-l": "agent::ToggleModelSelector"
+    }
+  },
+  {
+    "context": "CommitEditor > Editor",
+    "bindings": {
+      "alt-z": "git::ExpandCommitEditor"
+    }
+  },
+  // Pickers: command palette, file finder, tab switcher, outline…
+  {
+    "context": "Picker > Editor",
+    "bindings": {
+      "ctrl-j": "menu::SelectNext",
+      "ctrl-k": "menu::SelectPrevious"
+    }
+  },
+  // Completion / code-action menus
+  {
+    "context": "Editor && (showing_code_actions || showing_completions)",
+    "bindings": {
+      "ctrl-j": "editor::ContextMenuNext",
+      "ctrl-k": "editor::ContextMenuPrevious"
+    }
+  },
+  // Default ctrl-; (ToggleLineNumbers) lands on ctrl-ö on a Swedish layout
+  {
+    "context": "Editor",
+    "bindings": {
+      "ctrl-;": "terminal_panel::Toggle",
+      "ctrl-ö": "terminal_panel::Toggle"
+    }
+  },
+  // Leader pickers outside editors/terminals (project panel, git panel, agent, empty pane…)
+  // Same context as vim.json's defaults so these override its space / etc.
+  {
+    "context": "!Editor && !Terminal",
+    "bindings": {
+      "space space": "file_finder::Toggle",
+      "space f f": "file_finder::Toggle",
+      "space ,": "tab_switcher::Toggle",
+      "space /": "text_finder::Toggle",
+      "space s g": "pane::DeploySearch",
+      "space s S": "project_symbols::Toggle",
+      "space f p": "projects::OpenRecent",
+      // so the same key closes the panel from inside it
+      "space e": "project_panel::Toggle",
+      "space o": "project_panel::Toggle",
+      "space g g": "git_panel::Toggle"
+    }
+  },
+  // Normal mode, LazyVim-style leader
+  {
+    "context": "Editor && vim_mode == normal && !menu",
+    "bindings": {
+      // bufferline
+      "shift-h": "pane::ActivatePreviousItem",
+      "shift-l": "pane::ActivateNextItem",
+      "space p": "pane::AlternateFile",
+      "space b d": "pane::CloseActiveItem",
+      "space b o": "pane::CloseOtherItems",
+
+      // pickers
+      "space space": "file_finder::Toggle",
+      "space f f": "file_finder::Toggle",
+      "space ,": "tab_switcher::Toggle",
+      "space /": "text_finder::Toggle",
+      "space s g": "pane::DeploySearch",
+      "space s s": "outline::Toggle",
+      "space s S": "project_symbols::Toggle",
+      "space f p": "projects::OpenRecent",
+
+      // explorer / panels
+      "space e": "project_panel::Toggle",
+      "space o": "project_panel::Toggle",
+      "space g g": "git_panel::Toggle",
+      "space g c": "git::Diff",
+      "space g b": "git::Blame",
+      "space x x": "diagnostics::Deploy",
+
+      // code
+      "space c a": "editor::ToggleCodeActions",
+      "space c r": "editor::Rename",
+      "space c f": "editor::Format",
+      "space u h": "editor::ToggleInlayHints",
+
+      // windows
+      "space -": "pane::SplitDown",
+      "space |": "pane::SplitRight",
+      "space w d": "pane::CloseAllItems",
+      "space w m": "workspace::ToggleZoom",
+      "ctrl-up": "vim::ResizePaneUp",
+      "ctrl-down": "vim::ResizePaneDown",
+      "ctrl-left": "vim::ResizePaneLeft",
+      "ctrl-right": "vim::ResizePaneRight",
+      "space q q": "zed::Quit",
+
+      // ä/ö diagnostic + hunk jumps (Swedish ]/[)
+      "ä d": "editor::GoToDiagnostic",
+      "ö d": "editor::GoToPreviousDiagnostic",
+      "ä e": ["editor::GoToDiagnostic", { "severity": "error" }],
+      "ö e": ["editor::GoToPreviousDiagnostic", { "severity": "error" }],
+      "ä w": ["editor::GoToDiagnostic", { "severity": "warning" }],
+      "ö w": ["editor::GoToPreviousDiagnostic", { "severity": "warning" }],
+      "ä h": "editor::GoToHunk",
+      "ö h": "editor::GoToPreviousHunk"
+    }
+  },
+  // visual mode
+  {
+    "context": "Editor && vim_mode == visual && !menu",
+    "bindings": {
+      "tab": "vim::Indent",
+      "shift-tab": "vim::Outdent",
+      "alt-up": "editor::MoveLineUp",
+      "alt-down": "editor::MoveLineDown",
+      "space r": "buffer_search::DeployReplace"
+    }
+  },
+  {
+    "context": "AcpThread > Editor",
+    "bindings": {
+      "tab": "agent::CycleModeSelector"
+    }
+  },
+  {
+    "context": "GitPanel && ChangesList && !GitBranchSelector && !GitRepositorySelector",
+    "bindings": {
+      "s": "git::StageFile"
+    }
+  },
+  {
+    "context": "GitPanel && ChangesList && !GitBranchSelector && !GitRepositorySelector",
+    "unbind": {
+      "alt-y": "git::StageFile"
+    }
+  },
+  {
+    "context": "GitPanel && ChangesList && !GitBranchSelector && !GitRepositorySelector",
+    "bindings": {
+      "u": "git::UnstageFile"
+    }
+  },
+  {
+    "context": "GitPanel && ChangesList && !GitBranchSelector && !GitRepositorySelector",
+    "unbind": {
+      "alt-shift-y": "git::UnstageFile"
+    }
+  },
+  {
+    "context": "GitPanel && ChangesList && !GitBranchSelector && !GitRepositorySelector",
+    "bindings": {
+      "shift-s": "git::StageAll"
+    }
+  },
+  {
+    "context": "GitPanel && ChangesList && !GitBranchSelector && !GitRepositorySelector",
+    "unbind": {
+      "shift-x": "git::StageAll"
+    }
+  },
+  {
+    "context": "VimControl && !menu",
+    "unbind": {
+      "ctrl-b": "vim::PageUp"
+    }
+  },
+  {
+    "context": "Workspace && !Terminal",
+    "bindings": {
+      "ctrl-p": "file_finder::Toggle"
+    }
+  }
+]

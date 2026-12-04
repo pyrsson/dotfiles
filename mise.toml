@@ -36,6 +36,8 @@ niri_gaming_output = ""
   "*.tera",
   ".gitkeep",
   "dot-config/opencode/cli.json",
+  "dot-config/zed/settings.json",
+  "dot-config/zed/defaults.jsonc",
 ] }
 
 # Rendered templates.
@@ -70,6 +72,9 @@ niri_gaming_output = ""
 
 # Only manage the defined fields from dotfiles
 "~/.config/opencode/cli.json/shared" = { source = "dot-config/opencode/cli.json", merge = true }
+# Zed rewrites settings.json from its UI; defaults are only filled in when missing
+"~/.config/zed/settings.json/shared" = { source = "dot-config/zed/settings.json", merge = true, format = "jsonc" }
+"~/.config/zed/settings.json/defaults" = { source = "dot-config/zed/defaults.jsonc", merge = "missing", format = "jsonc" }
 
 # Autostart. A missing source fails the whole apply, so every entry here
 # requires the app to be installed on the machines it applies to.

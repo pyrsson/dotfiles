@@ -1,0 +1,47 @@
+// Seeded into ~/.config/zed/settings.json only when missing (merge = "missing"),
+// so they can be changed from Zed's UI afterwards.
+{
+  "ui_font_size": 16,
+  "buffer_font_size": 15,
+  "theme": {
+    "mode": "system",
+    "light": "Dayfox - opaque",
+    "dark": "Nightfox - opaque"
+  },
+  "icon_theme": {
+    "mode": "system",
+    "light": "Catppuccin Latte",
+    "dark": "Catppuccin Mocha"
+  },
+  "agent_servers": {
+    "opencode": {
+      "type": "registry",
+      "default_config_options": {
+        "mode": "build",
+        "model": "claude-agent/opus"
+      },
+      "favorite_config_option_values": {
+        "model": ["claude-agent/opus", "claude-agent/fable", "openai/gpt-6.2-sol"]
+      }
+    },
+    "Sandboxed Opencode": {
+      "type": "custom",
+      "command": "nono",
+      "args": [
+        "run",
+        "--profile",
+        "nolabs-ai/opencode",
+        "--",
+        "opencode",
+        "acp"
+      ],
+      "default_config_options": {
+        "mode": "build",
+        "model": "claude-agent/opus"
+      },
+      "favorite_config_option_values": {
+        "model": ["claude-agent/opus", "claude-agent/fable", "openai/gpt-6.2-sol"]
+      }
+    },
+  }
+}
