@@ -8,8 +8,6 @@ local lockrep = { locked = true, repeating = true }
 
 local host = require("hyprland.host")
 
-local screenshot_path = [[~/Pictures/Screenshots/"Screenshot from $(date '+%Y-%m-%d %H-%M-%S').png"]]
-
 local resize_step = 100
 
 -- gestures
@@ -52,10 +50,12 @@ bind("SUPER + U", exec("vibepanel popover toggle quick-settings"))
 
 bind("CTRL + ALT + Delete", exec("wlogout --buttons-per-row=2"))
 
--- Screenshots
-bind("SUPER + SHIFT + S", exec("grimblast --notify copysave area " .. screenshot_path))
-bind("Print", exec("grimblast --notify copysave output " .. screenshot_path))
-bind("ALT + Print", exec("grimblast --notify copysave active " .. screenshot_path))
+-- Noctalia: screenshots (copied and saved to ~/Pictures/Screenshots), wallpaper
+bind("SUPER + SHIFT + S", exec("noctalia msg screenshot-region"))
+bind("Print", exec("noctalia msg screenshot-fullscreen"))
+bind("ALT + Print", exec("noctalia msg screenshot-window"))
+bind("SUPER + SHIFT + C", exec("hyprpicker -a"), { description = "Pick color (Hex) >> clipboard" })
+bind("SUPER + CTRL + W", exec("noctalia msg panel-toggle wallpaper"), { description = "Pick a wallpaper" })
 
 -- media
 
@@ -208,6 +208,5 @@ bind("SUPER + CTRL + SHIFT + mouse_up", dsp.window.move({ direction = "left" }))
 
 -- other (old)
 
-bind("SUPER + SHIFT + C", exec("hyprpicker -a"), { description = "Pick color (Hex) >> clipboard" })
 bind("CTRL + SUPER + V", exec("pavucontrol"))
 bind("CTRL + SUPER + SHIFT + V", exec("easyeffects"))

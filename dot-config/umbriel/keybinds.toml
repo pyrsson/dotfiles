@@ -1,0 +1,188 @@
+# Keybinds, following hyprland/keybinds.lua; scrolling-only actions borrow niri's keys
+# Defining [keybinds] replaces Umbriel's built-in set.
+# Actions: https://docs.noctalia.dev/umbriel/actions/ (spawn runs through /bin/sh -c)
+
+[keybinds]
+"Mod+Ctrl+plus" = "cheatsheet-toggle"
+
+# apps / tools
+"Mod+A" = { action = "spawn walker", repeat = false }
+"Mod+T" = { action = "spawn ghostty +new-window", repeat = false }
+"Mod+Escape" = { action = "spawn loginctl lock-session", allow_when_inhibited = true, repeat = false }
+"Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+
+"Mod+V" = { action = "spawn walker -m clipboard", repeat = false }
+"Mod+B" = { action = "spawn walker -m bitwarden", repeat = false }
+"Mod+Ctrl+B" = { action = "spawn 1password --quick-access", repeat = false }
+"Mod+E" = { action = "spawn strata", repeat = false }
+"Mod+Shift+P" = { action = "spawn wl-mirror \"$(umbriel outputs --json | jq -r '.[] | select(.focused) | .name')\"", repeat = false }
+
+"Mod+N" = { action = "spawn vibepanel popover toggle notifications", repeat = false }
+"Mod+U" = { action = "spawn vibepanel popover toggle quick-settings", repeat = false }
+
+"Ctrl+Alt+Delete" = { action = "spawn wlogout --buttons-per-row=2", repeat = false }
+
+# Noctalia: screenshots, wallpaper (its color picker is not a screen picker; hyprpicker is)
+"Mod+Shift+S" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+"Alt+Print" = { action = "spawn noctalia msg screenshot-window", repeat = false }
+"Mod+Shift+C" = { action = "spawn hyprpicker -a", repeat = false }
+"Mod+Ctrl+W" = { action = "spawn noctalia msg panel-toggle wallpaper", repeat = false }
+
+# media
+"XF86AudioRaiseVolume" = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.03+", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.03-", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle", allow_when_locked = true, repeat = false }
+"XF86AudioMicMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", allow_when_locked = true, repeat = false }
+
+"XF86AudioPlay" = { action = "spawn playerctl play-pause", allow_when_locked = true, repeat = false }
+"XF86AudioPause" = { action = "spawn playerctl play-pause", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn playerctl next", allow_when_locked = true, repeat = false }
+"XF86AudioPrev" = { action = "spawn playerctl previous", allow_when_locked = true, repeat = false }
+
+"XF86MonBrightnessUp" = { action = "spawn brightnessctl --class=backlight set +10%", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn brightnessctl --class=backlight set 10%-", allow_when_locked = true }
+
+"Mod+Shift+N" = { action = "spawn playerctl next", allow_when_locked = true, repeat = false }
+"Mod+Shift+B" = { action = "spawn playerctl previous", allow_when_locked = true, repeat = false }
+"Mod+Shift+Alt+MouseBack" = "spawn playerctl previous"
+"Mod+Shift+Alt+MouseForward" = "spawn playerctl next"
+
+# windows
+"Mod+Q" = { action = "window-close", repeat = false }
+"Mod+Shift+Alt+Q" = { action = "window-kill", repeat = false }
+
+# Focus: H/L move through the strip, J/K through the column and on to the next workspace (niri)
+"Mod+Left" = "window-focus-left"
+"Mod+Down" = "window-focus-down"
+"Mod+Up" = "window-focus-up"
+"Mod+Right" = "window-focus-right"
+"Mod+H" = "window-focus-left"
+"Mod+J" = "window-focus-or-workspace-down"
+"Mod+K" = "window-focus-or-workspace-up"
+"Mod+L" = "window-focus-right"
+
+"Mod+Shift+Left" = "column-move-left"
+"Mod+Shift+Down" = "window-move-down"
+"Mod+Shift+Up" = "window-move-up"
+"Mod+Shift+Right" = "column-move-right"
+"Mod+Shift+H" = "column-move-left"
+"Mod+Shift+J" = "window-move-or-workspace-down"
+"Mod+Shift+K" = "window-move-or-workspace-up"
+"Mod+Shift+L" = "column-move-right"
+
+# Monitors
+"Mod+Shift+Ctrl+Left" = "window-move-to-output-left"
+"Mod+Shift+Ctrl+Down" = "window-move-to-output-down"
+"Mod+Shift+Ctrl+Up" = "window-move-to-output-up"
+"Mod+Shift+Ctrl+Right" = "window-move-to-output-right"
+"Mod+Shift+Ctrl+H" = "window-move-to-output-left"
+"Mod+Shift+Ctrl+J" = "window-move-to-output-down"
+"Mod+Shift+Ctrl+K" = "window-move-to-output-up"
+"Mod+Shift+Ctrl+L" = "window-move-to-output-right"
+
+"Mod+Alt+Left" = "output-focus-left"
+"Mod+Alt+Down" = "output-focus-down"
+"Mod+Alt+Up" = "output-focus-up"
+"Mod+Alt+Right" = "output-focus-right"
+"Mod+Alt+H" = "output-focus-left"
+"Mod+Alt+J" = "output-focus-down"
+"Mod+Alt+K" = "output-focus-up"
+"Mod+Alt+L" = "output-focus-right"
+
+"Mod+Shift+Alt+Left" = "workspace-move-to-output-left"
+"Mod+Shift+Alt+Down" = "workspace-move-to-output-down"
+"Mod+Shift+Alt+Up" = "workspace-move-to-output-up"
+"Mod+Shift+Alt+Right" = "workspace-move-to-output-right"
+"Mod+Shift+Alt+H" = "workspace-move-to-output-left"
+"Mod+Shift+Alt+J" = "workspace-move-to-output-down"
+"Mod+Shift+Alt+K" = "workspace-move-to-output-up"
+"Mod+Shift+Alt+L" = "workspace-move-to-output-right"
+
+# Columns and tabs (Hyprland groups)
+"Mod+Comma" = "window-consume-or-expel-left"
+"Mod+Period" = "window-consume-or-expel-right"
+"Mod+W" = { action = "column-toggle-tabbed", repeat = false }
+"Mod+Tab" = "column-focus-tab-next"
+"Mod+Shift+Tab" = "column-focus-tab-previous"
+
+# Sizing
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+Ctrl+R" = "window-cycle-primary-extent-back"
+"Mod+Shift+R" = "window-cycle-secondary-extent"
+"Mod+Ctrl+H" = "window-modify-primary-extent -0.05"
+"Mod+Ctrl+L" = "window-modify-primary-extent +0.05"
+"Mod+Ctrl+K" = "window-modify-secondary-extent -0.05"
+"Mod+Ctrl+J" = "window-modify-secondary-extent +0.05"
+
+"Mod+F" = { action = "window-toggle-maximize", repeat = false }
+"Mod+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
+"Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+C" = "column-center"
+
+# Floating
+"Mod+G" = { action = "window-toggle-floating", repeat = false }
+"Mod+Shift+G" = { action = "window-focus-switch-floating", repeat = false }
+
+# Overview
+"Mod+O" = { action = "overview-toggle", repeat = false }
+"Mod+Shift+O" = { action = "overview-toggle spread", repeat = false }
+
+# workspaces
+"Mod+1" = "workspace-switch 1 --create"
+"Mod+2" = "workspace-switch 2 --create"
+"Mod+3" = "workspace-switch 3 --create"
+"Mod+4" = "workspace-switch 4 --create"
+"Mod+5" = "workspace-switch 5 --create"
+"Mod+6" = "workspace-switch 6 --create"
+"Mod+7" = "workspace-switch 7 --create"
+"Mod+8" = "workspace-switch 8 --create"
+"Mod+9" = "workspace-switch 9 --create"
+"Mod+Shift+1" = "window-move-to-workspace 1 --create"
+"Mod+Shift+2" = "window-move-to-workspace 2 --create"
+"Mod+Shift+3" = "window-move-to-workspace 3 --create"
+"Mod+Shift+4" = "window-move-to-workspace 4 --create"
+"Mod+Shift+5" = "window-move-to-workspace 5 --create"
+"Mod+Shift+6" = "window-move-to-workspace 6 --create"
+"Mod+Shift+7" = "window-move-to-workspace 7 --create"
+"Mod+Shift+8" = "window-move-to-workspace 8 --create"
+"Mod+Shift+9" = "window-move-to-workspace 9 --create"
+
+"Mod+P" = "workspace-focus-last"
+
+# Scratchpad (Hyprland's special "overlay" workspace)
+"Mod+S" = "scratchpad-toggle"
+"Mod+Ctrl+S" = { action = "window-toggle-scratchpad", repeat = false }
+
+"Mod+Page_Down" = "workspace-next"
+"Mod+Page_Up" = "workspace-previous"
+"Mod+Ctrl+Page_Down" = "window-move-to-workspace-next"
+"Mod+Ctrl+Page_Up" = "window-move-to-workspace-previous"
+
+# Reorder: move the active workspace down/up the list
+"Mod+Shift+Page_Down" = "workspace-move-down"
+"Mod+Shift+Page_Up" = "workspace-move-up"
+"Mod+Ctrl+Alt+J" = "workspace-move-down"
+"Mod+Ctrl+Alt+K" = "workspace-move-up"
+
+# Mouse wheel
+"Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
+"Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
+"Mod+Ctrl+WheelDown" = { action = "window-move-to-workspace-next", cooldown_ms = 150 }
+"Mod+Ctrl+WheelUp" = { action = "window-move-to-workspace-previous", cooldown_ms = 150 }
+
+"Mod+WheelRight" = "window-focus-right"
+"Mod+WheelLeft" = "window-focus-left"
+"Mod+Ctrl+WheelRight" = "column-move-right"
+"Mod+Ctrl+WheelLeft" = "column-move-left"
+
+"Mod+Shift+WheelDown" = "window-focus-right"
+"Mod+Shift+WheelUp" = "window-focus-left"
+"Mod+Ctrl+Shift+WheelDown" = "column-move-right"
+"Mod+Ctrl+Shift+WheelUp" = "column-move-left"
+
+"Mod+MouseMiddle" = "layout-scroll-drag"
+
+# other
+"Ctrl+Mod+V" = { action = "spawn pavucontrol", repeat = false }
+"Ctrl+Mod+Shift+V" = { action = "spawn easyeffects", repeat = false }

@@ -200,6 +200,9 @@ binds {
     Print { screenshot-screen; }
     Alt+Print { screenshot-window; }
 
+    Mod+Shift+C repeat=false { spawn "hyprpicker" "-a"; }
+    Mod+Ctrl+W repeat=false { spawn "noctalia" "msg" "panel-toggle" "wallpaper"; }
+
     // Applications such as remote-desktop clients and software KVM switches may
     // request that niri stops processing the keyboard shortcuts defined here
     // so they may, for example, forward the key presses as-is to a remote machine.

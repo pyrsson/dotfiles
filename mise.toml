@@ -16,6 +16,7 @@
 theme = "dark"
 bar_position = "top"
 fingerprint = false
+idle_suspend = true
 mesa_shader_cache_max_size = ""
 niri_web_output = ""
 niri_chat_output = ""
@@ -46,8 +47,8 @@ niri_gaming_output = ""
 "~/.config/diffnav/config.yml" = { source = "dot-config/diffnav/config.yml.tera", mode = "template" }
 "~/.config/git/delta" = { source = "dot-config/git/delta.tera", mode = "template" }
 "~/.config/environment.d/common.conf" = { source = "dot-config/environment.d/common.conf.tera", mode = "template" }
-"~/.config/hypr/hyprlock.conf" = { source = "dot-config/hypr/hyprlock.conf.tera", mode = "template" }
 "~/.config/niri/config.kdl" = { source = "dot-config/niri/config.kdl.tera", mode = "template" }
+"~/.config/noctalia/config.toml" = { source = "dot-config/noctalia/config.toml.tera", mode = "template" }
 "~/.config/tmux/tmux.conf" = { source = "dot-config/tmux/tmux.conf.tera", mode = "template" }
 "~/.config/vibepanel/config.toml" = { source = "dot-config/vibepanel/config.toml.tera", mode = "template" }
 "~/.config/wlogout/style.css" = { source = "dot-config/wlogout/style.css.tera", mode = "template" }
@@ -58,6 +59,7 @@ niri_gaming_output = ""
 # replaces these entries (same target) with links into hosts/<env>/.
 "~/.config/hypr/hyprland/monitors.lua" = { source = "hosts/default/hypr/monitors.lua", mode = "symlink" }
 "~/.config/niri/outputs.kdl" = { source = "hosts/default/niri/outputs.kdl", mode = "symlink" }
+"~/.config/umbriel/outputs.toml" = { source = "hosts/default/umbriel/outputs.toml", mode = "symlink" }
 
 # Theme files shipped by the tokyonight-extra package.
 "~/.config/bat/themes/tokyonight_day.tmTheme" = { source = "/usr/share/tokyonight-extra/sublime/tokyonight_day.tmTheme", mode = "symlink" }
@@ -82,17 +84,15 @@ niri_gaming_output = ""
 "~/.config/autostart/ghostty.desktop" = { source = "/usr/share/applications/com.mitchellh.ghostty.desktop", mode = "symlink" }
 "~/.config/autostart/zen.desktop" = { source = "/usr/share/applications/zen.desktop", mode = "symlink" }
 
-# Units started with the graphical session, reached by both niri and uwsm-managed Hyprland
-"~/.config/systemd/user/graphical-session.target.wants/awww.service" = { source = "dot-config/systemd/user/awww.service", mode = "symlink" }
+# Units started with the graphical session, reached by niri, Umbriel and uwsm-managed Hyprland
+"~/.config/systemd/user/graphical-session.target.wants/noctalia.service" = { source = "dot-config/systemd/user/noctalia.service", mode = "symlink" }
 "~/.config/systemd/user/graphical-session.target.wants/elephant.service" = { source = "dot-config/systemd/user/elephant.service", mode = "symlink" }
 "~/.config/systemd/user/graphical-session.target.wants/playerctld.service" = { source = "dot-config/systemd/user/playerctld.service", mode = "symlink" }
 "~/.config/systemd/user/graphical-session.target.wants/vibepanel.service" = { source = "dot-config/systemd/user/vibepanel.service", mode = "symlink" }
 "~/.config/systemd/user/graphical-session.target.wants/walker.service" = { source = "dot-config/systemd/user/walker.service", mode = "symlink" }
-"~/.config/systemd/user/graphical-session.target.wants/hypridle.service" = { source = "/usr/lib/systemd/user/hypridle.service", mode = "symlink" }
 "~/.config/systemd/user/graphical-session.target.wants/quadcastd.service" = { source = "/usr/lib/systemd/user/quadcastd.service", mode = "symlink" }
 
 # niri only.
-"~/.config/systemd/user/niri.service.wants/awww-bg.service" = { source = "dot-config/systemd/user/awww-bg.service", mode = "symlink" }
 "~/.config/systemd/user/niri.service.wants/xdg-desktop-portal-gnome.service" = { source = "/usr/lib/systemd/user/xdg-desktop-portal-gnome.service", mode = "symlink" }
 
 # onchange hashes the deployed contents after every apply and runs a

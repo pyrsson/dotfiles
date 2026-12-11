@@ -1,0 +1,33 @@
+# Outputs and workspaces for thinkpad-x1, like hosts/thinkpad-x1/hypr/monitors.lua
+# Linked to ~/.config/umbriel/outputs.toml by mise.thinkpad-x1.toml
+#
+# Global workspace numbers like Hyprland: each number exists once across all monitors and is
+# created where you are when first used. 1 (web) and 3 (chat) live on the laptop panel.
+
+[output.eDP-1]
+position = [0, 0]
+scale = 1.0
+focus_at_startup = true
+workspaces = "global"
+
+# A single 1920px panel: new columns fill the screen
+[output.eDP-1.layout.scrolling]
+default_extent_fraction = 1.0
+
+# Philips 346P1C ultrawide, when docked
+[output.DP-3]
+mode = "3440x1440@100"
+position = [1920, -600]
+workspaces = "global"
+
+# Numbers created on the fly sort by their number; declared ones need an explicit order
+[[workspace]]
+name = "1"
+order = 1
+home_output = "eDP-1"
+
+[[workspace]]
+name = "3"
+order = 3
+home_output = "eDP-1"
+

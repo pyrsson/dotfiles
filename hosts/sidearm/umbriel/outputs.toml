@@ -1,0 +1,49 @@
+# Outputs and workspaces for sidearm, laid out like hosts/sidearm/hypr/monitors.lua
+# Linked to ~/.config/umbriel/outputs.toml by mise.sidearm.toml
+#
+# Global workspace numbers like Hyprland: each number exists once across both monitors and is
+# created where you are when first used. 1 (web) and 2 (gaming) live on the ultrawide, 3 (chat)
+# on the portrait MSI.
+
+# Philips 346P1C ultrawide
+[output.DP-1]
+mode = "3440x1440@100"
+position = [0, 640]
+tearing = true
+focus_at_startup = true
+workspaces = "global"
+
+# MSI G273Q, portrait: workspaces side by side, so the strip runs top to bottom
+[output.DP-2]
+mode = "2560x1440@120"
+position = [3440, 0]
+transform = "270"
+workspace_axis = "horizontal"
+workspaces = "global"
+
+[output.DP-3]
+enabled = false
+
+# Numbers created on the fly sort by their number; declared ones need an explicit order
+[[workspace]]
+name = "1"
+order = 1
+home_output = "DP-1"
+
+[[workspace]]
+name = "2"
+order = 2
+home_output = "DP-1"
+
+[[workspace]]
+name = "3"
+order = 3
+home_output = "DP-2"
+
+[[window_rule]]
+match.app_id = ["^steam$", "^(steam_app.*|.*\\.exe|Minecraft.*|valheim\\.x86_64)$"]
+default_workspace = "2"
+
+[[window_rule]]
+match.app_id = "^steam$"
+default_focused = false

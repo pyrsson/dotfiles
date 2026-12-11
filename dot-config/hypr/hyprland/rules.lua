@@ -120,6 +120,7 @@ rule({ class = "^steam$", title = "^Friends List$" }, { float = true })
 rule({ class = [[^com\.github\.finefindus\.eyedropper$]] }, { float = true })
 rule({ class = [[^io\.github\.lgse\.Strata$]] }, { float = true })
 rule({ class = [[^io\.github\.pyrsson\.QuadcastGtk.*]] }, { float = true })
+rule({ class = [[^dev\.noctalia\.Noctalia$]] }, { float = true, size = { 1020, 900 } })
 
 rule({ class = "^(zen)$", workspace = "w[tv2-10]" }, { float = true })
 
@@ -150,6 +151,17 @@ hl.layer_rule({ match = { namespace = "logout_dialog" }, blur = true, animation 
 hl.layer_rule({
   match = { namespace = "^vibepanel-(.*popover|click-catcher|tooltip)$" },
   no_anim = true,
+})
+-- Noctalia animates its own surfaces; Hyprland's layer animations on top of them glitch
+hl.layer_rule({
+  match = { namespace = "^noctalia-(panel|attached-panel|screenshot-region|annotate)$" },
+  no_anim = true,
+})
+hl.layer_rule({
+  match = { namespace = "^noctalia-(panel|attached-panel)$" },
+  blur = true,
+  blur_popups = true,
+  ignore_alpha = 0.5,
 })
 
 -- workspaces

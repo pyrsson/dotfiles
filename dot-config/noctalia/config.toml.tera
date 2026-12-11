@@ -1,0 +1,104 @@
+# Noctalia shell, used only for the lock screen, idle handling, screenshots and wallpaper.
+# vibepanel stays the bar, notification daemon, OSD and polkit agent; walker the launcher and clipboard.
+# Started by noctalia.service from graphical-session.target (Hyprland via uwsm, niri, Umbriel).
+#
+# The settings window writes to ~/.local/state/noctalia/settings.toml, which overrides this file.
+# Check with `noctalia config validate`.
+
+# ==============================================================================
+# Disabled shell parts
+
+[bar.default]
+enabled = false
+
+[dock]
+enabled = false
+
+[desktop_widgets]
+enabled = false
+
+[notification]
+enable_daemon = false
+
+[osd]
+enabled = false
+
+[shell.panel]
+# Attached panels hang off Noctalia's bar, which is disabled
+wallpaper_placement = "floating"
+wallpaper_position = "center"
+
+[shell]
+clipboard_enabled = false
+polkit_agent = false
+setup_wizard_enabled = false
+telemetry_enabled = false
+
+# ==============================================================================
+# Theme: palette from the wallpaper; no templates, so other apps keep their own themes
+
+[theme]
+source = "wallpaper"
+wallpaper_scheme = "m3-tonal-spot"
+mode = "{{ vars.theme }}"
+
+[theme.templates]
+enable_builtin_templates = false
+enable_community_templates = false
+
+# ==============================================================================
+# Wallpaper (pick one with Mod+Ctrl+W; the choice is kept in the state file)
+
+[wallpaper]
+enabled = true
+directory = "~/Wallpapers"
+
+# vibepanel can't read Noctalia's wallpaper; this mirrors it into a file vibepanel polls
+[hooks]
+started = "noctalia-wallpaper-sync"
+wallpaper_changed = "noctalia-wallpaper-sync"
+
+# niri only: blurred copy of the wallpaper behind the overview (see niri/layerrules.kdl)
+[backdrop]
+enabled = true
+
+# ==============================================================================
+# Lock screen and idle
+
+[lockscreen]
+enabled = true
+lock_before_suspend = true
+transition = ["fade"]
+transition_duration = 300.0
+fingerprint = {% if vars.fingerprint %}true{% else %}false{% endif %}
+
+[idle]
+behavior_order = ["lock", "screen-off", "lock-and-suspend"]
+
+    [idle.behavior.lock]
+    action = "lock"
+    enabled = true
+    timeout = 300.0
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = true
+    timeout = 600.0
+
+    [idle.behavior.lock-and-suspend]
+    action = "lock_and_suspend"
+    enabled = {% if vars.idle_suspend %}true{% else %}false{% endif %}
+    timeout = 900.0
+
+# ==============================================================================
+# Screenshots: copied and saved under the same names as before
+
+[shell.screenshot]
+directory = "~/Pictures/Screenshots"
+filename_pattern = "Screenshot from %Y-%m-%d %H-%M-%S"
+append_mode_suffix = false
+copy_to_clipboard = true
+save_to_file = true
+# Keep the region open until Enter or Space; hold Shift and left-drag to move it, right-drag to resize
+confirm_region = true
+region_modifier = "shift"

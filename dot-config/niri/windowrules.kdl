@@ -29,6 +29,7 @@ window-rule {
     match app-id="com.github.finefindus.eyedropper"
     match app-id="io.github.lgse.Strata"
     match app-id="io.github.pyrsson.QuadcastGtk"
+    match app-id=r#"^dev\.noctalia\.Noctalia$"#
     open-floating true
 }
 

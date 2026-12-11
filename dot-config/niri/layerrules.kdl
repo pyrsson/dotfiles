@@ -1,12 +1,7 @@
+// Noctalia's blurred copy of the wallpaper behind the overview ([backdrop] in noctalia/config.toml)
 layer-rule {
-    match namespace="^hyprpaper$"
-    match namespace="^wallpaper$"
-    match namespace="^awww-daemonbg$"
+    match namespace="^noctalia-backdrop$"
     place-within-backdrop true
-    background-effect {
-        xray false
-        blur true
-    }
 }
 
 layer-rule {
@@ -19,6 +14,13 @@ layer-rule {
         background-effect {
             xray false
         }
+    }
+}
+
+layer-rule {
+    match namespace="^noctalia-(panel|attached-panel)$"
+    background-effect {
+        xray false
     }
 }
 

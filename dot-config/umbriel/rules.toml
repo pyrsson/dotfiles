@@ -1,0 +1,140 @@
+# Window and layer rules, following hyprland/rules.lua and niri/windowrules.kdl
+# Later rules override earlier ones. Inspect windows with `umbriel windows --json`.
+# Workspace placement for chat and games lives in the per-host outputs.toml.
+
+# Blur translucent windows over the wallpaper
+[[window_rule]]
+blur = true
+
+# XWayland menus are untitled windows whose transparent shadow margin would show blurred wallpaper
+[[window_rule]]
+match.title = "^$"
+blur = false
+
+# Picture-in-Picture, bottom-right
+[[window_rule]]
+match.title = "^([Pp]icture[- ]?[Ii]n[- ]?[Pp]icture)"
+default_floating = true
+default_pinned = true
+default_maximize = false
+default_floating_size_px = { width = 1280, height = 720 }
+default_position = { x = 8, y = 8, anchor = "bottom_right" }
+
+# Dialogs
+[[window_rule]]
+match.title = [
+  "^Open File",
+  "^Select a File",
+  "^Choose wallpaper",
+  "^Open Folder",
+  "^Save As",
+  "^Library",
+  "^File Upload",
+]
+default_floating = true
+
+# Settings panels
+[[window_rule]]
+match.app_id = ["^org\\.pulseaudio\\.pavucontrol$", "^nm-connection-editor$"]
+default_floating = true
+default_floating_size_px = { width = 640, height = 720 }
+
+[[window_rule]]
+match.app_id = "^nm-openconnect-auth-dialog$"
+default_floating = true
+
+[[window_rule]]
+match.title = ["^Easy Effects$", "^Extension"]
+default_floating = true
+
+# Floating tools
+[[window_rule]]
+match.app_id = [
+  "^[Bb]itwarden$",
+  "^com\\.onepassword\\.OnePassword$",
+  "^com\\.github\\.finefindus\\.eyedropper$",
+  "^io\\.github\\.lgse\\.Strata$",
+  "^io\\.github\\.pyrsson\\.QuadcastGtk",
+  "^dev\\.noctalia\\.Noctalia$",
+]
+default_floating = true
+
+[[window_rule]]
+match.app_id = "^steam$"
+match.title = "^Friends List$"
+default_floating = true
+
+[[window_rule]]
+match.app_id = "^dev\\.noctalia\\.Noctalia$"
+default_floating_size_px = { width = 1020, height = 900 }
+
+[[window_rule]]
+match.app_id = "^dev\\.noctalia\\.UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+# Teams notifications
+[[window_rule]]
+match.title = "^notificationtoasts_.+_desktop"
+default_position = { x = 0, y = 0, anchor = "bottom_right" }
+default_focused = false
+default_pinned = true
+
+# Browser and terminal opened at login go to workspace 1 (web); every host declares it
+[[window_rule]]
+match.app_id = ["^zen$", "^com\\.mitchellh\\.ghostty$"]
+match.at_startup = true
+default_workspace = "1"
+
+# Chat apps (native + flatpak app IDs) go to workspace 3 (chat) in the background
+[[window_rule]]
+match.app_id = "^([Ss]potify|vesktop|discord|com\\.slack\\.Slack|[Ss]lack|com\\.github\\.IsmaelMartinez\\.teams_for_linux|teams-for-linux)$"
+default_workspace = "3"
+default_focused = false
+
+# Keep calls and notifications going while hidden
+[[window_rule]]
+match.app_id = "^(com\\.slack\\.Slack|[Ss]lack|com\\.github\\.IsmaelMartinez\\.teams_for_linux|teams-for-linux)$"
+background_render = true
+
+# Games: fullscreen, tearing, keep rendering when unfocused
+[[window_rule]]
+match.app_id = "^(steam_app.*|.*\\.exe|Minecraft.*|valheim\\.x86_64)$"
+default_fullscreen = true
+tearing = true
+background_render = true
+
+# Battle.net's launcher matches the game pattern but is an ordinary window
+[[window_rule]]
+match.title = "^Battle\\.net"
+default_fullscreen = false
+tearing = false
+
+# Frame the window being screencast (viewers never see it)
+[[window_rule]]
+match.is_cast_target = true
+border_color_focused = "#f38ba8ff"
+border_color_unfocused = "#7d0d2dff"
+
+# ==============================================================================
+# Layer rules
+
+[[layer_rule]]
+match.namespace = ["^walker$", "^logout_dialog$"]
+blur = true
+blur_optimized = false
+
+# vibepanel popovers open over windows: blur the live content behind them, not the cached
+# wallpaper blur (which would show the wallpaper through the windows)
+[[layer_rule]]
+match.namespace = "^vibepanel-.*(popover|toast)$"
+blur = true
+blur_optimized = false
+
+# Noctalia panels (color picker, wallpaper picker)
+[[layer_rule]]
+match.namespace = "^noctalia-(panel|attached-panel)$"
+blur = true
+blur_ignore_alpha = 0.4
+blur_popups = true
+blur_optimized = false

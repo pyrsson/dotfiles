@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Publish Noctalia's wallpaper where vibepanel's auto theme looks for it.
+#
+# vibepanel detects wallpapers from hyprpaper, wpaperd, waypaper and awww only, so this writes
+# the path into waypaper's config.ini, which vibepanel polls. Run by Noctalia's started and
+# wallpaper_changed hooks (dot-config/noctalia/config.toml.tera).
+
+set -euo pipefail
+
+path=${NOCTALIA_WALLPAPER_PATH:-}
+if [[ -z "$path" ]]; then
+  path=$(noctalia msg wallpaper-get)
+fi
+[[ -n "$path" ]] || exit 0
+
+ini="${XDG_CONFIG_HOME:-$HOME/.config}/waypaper/config.ini"
+mkdir -p "${ini%/*}"
+tmp=$(mktemp "$ini.XXXXXX")
+printf '[Settings]\nwallpaper = %s\n' "$path" >"$tmp"
+mv -f "$tmp" "$ini"

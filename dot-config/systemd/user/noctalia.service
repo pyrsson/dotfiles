@@ -1,12 +1,19 @@
+# Based on /usr/share/noctalia/assets/noctalia.service. Type=notify holds back units ordered after
+# graphical-session.target (xdg autostart, vibepanel) until Noctalia is up.
 [Unit]
-Description=Noctalia Shell Service
+Description=Noctalia Wayland shell
+Documentation=https://github.com/noctalia-dev/noctalia
 PartOf=graphical-session.target
-After=graphical-session.target
+Before=graphical-session.target
+After=niri.service
+After=umbriel.service
+# uwsm-managed Hyprland
+After=wayland-session-waitenv.service
 
 [Service]
-ExecStart=qs -c noctalia-shell
+Type=notify
+ExecStart=/usr/bin/noctalia
 Restart=on-failure
-RestartSec=1
 
 [Install]
 WantedBy=graphical-session.target

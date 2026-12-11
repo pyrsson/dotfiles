@@ -31,4 +31,4 @@ mise dot apply --force   # --force replaces existing real files with links
 - `mise/onchange --force` - run every reload command regardless of changes
 - `swap-theme` - toggle `vars.theme` between dark and light in the repo's untracked `mise.local.toml` and re-apply
 - Host-specific config lives in `mise.<env>.toml` (selected by `miserc.local.toml`): per-host `[vars]`
-  used by templates, and links to whole per-host files under `hosts/<env>/` (monitors, niri outputs)
+  used by templates, and links to whole per-host files under `hosts/<env>/` (monitors, niri and Umbriel outputs)
