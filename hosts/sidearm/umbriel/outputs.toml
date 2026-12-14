@@ -21,9 +21,6 @@ transform = "270"
 workspace_axis = "horizontal"
 workspaces = "global"
 
-[output.DP-3]
-enabled = false
-
 # Numbers created on the fly sort by their number; declared ones need an explicit order
 [[workspace]]
 name = "1"
