@@ -20,7 +20,7 @@
 "Mod+N" = { action = "spawn vibepanel popover toggle notifications", repeat = false }
 "Mod+U" = { action = "spawn vibepanel popover toggle quick-settings", repeat = false }
 
-"Ctrl+Alt+Delete" = { action = "spawn wlogout --buttons-per-row=2", repeat = false }
+"Ctrl+Alt+Delete" = { action = "spawn vibepanel power-menu", repeat = false }
 
 # Noctalia: screenshots, wallpaper (its color picker is not a screen picker; hyprpicker is)
 "Mod+Shift+S" = { action = "spawn noctalia msg screenshot-region", repeat = false }

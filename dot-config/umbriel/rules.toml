@@ -124,10 +124,14 @@ match.namespace = ["^walker$", "^logout_dialog$"]
 blur = true
 blur_optimized = false
 
-# vibepanel popovers open over windows: blur the live content behind them, not the cached
-# wallpaper blur (which would show the wallpaper through the windows)
+# Only the vibepanel bar uses cached wallpaper blur. Other layers can open over windows.
 [[layer_rule]]
-match.namespace = "^vibepanel-.*(popover|toast)$"
+match.namespace = "^vibepanel$"
+blur = true
+blur_optimized = true
+
+[[layer_rule]]
+match.namespace = "^vibepanel-"
 blur = true
 blur_optimized = false
 
